@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(mvn clean compile:*)",
+      "Bash(./mvnw clean:*)",
+      "Bash(./mvnw compile:*)",
+      "WebFetch(domain:minutaurus.notion.site)",
+      "Bash(./mvnw test:*)",
+      "Bash(chmod:*)"
+    ]
+  }
+}
