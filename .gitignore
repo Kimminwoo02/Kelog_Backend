@@ -45,5 +45,5 @@ uploads/
 .DS_Store
 Thumbs.db
 
-.docker-compose.yml
-.docker-compose.yml.jenkins.yml
+### Docker Compose (로컬 환경 설정) ###
+docker-compose*.yml
