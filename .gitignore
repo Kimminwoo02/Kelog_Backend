@@ -44,3 +44,6 @@ uploads/
 ### OS ###
 .DS_Store
 Thumbs.db
+
+.docker-compose.yml
+.docker-compose.yml.jenkins.yml
