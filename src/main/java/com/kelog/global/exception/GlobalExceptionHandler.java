@@ -1,5 +1,6 @@
 package com.kelog.global.exception;
 
+import com.kelog.application.file.FileService;
 import com.kelog.interfaces.api.common.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
@@ -199,6 +200,44 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.badRequest().body(errorResponse);
+    }
+
+    /**
+     * 파일 업로드 예외 처리
+     */
+    @ExceptionHandler(FileService.FileUploadException.class)
+    public ResponseEntity<ErrorResponse> handleFileUploadException(
+            FileService.FileUploadException e, HttpServletRequest request) {
+
+        log.error("File upload error", e);
+
+        ErrorResponse errorResponse = ErrorResponse.of(
+                HttpStatus.BAD_REQUEST.value(),
+                "FILE_UPLOAD_ERROR",
+                e.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.badRequest().body(errorResponse);
+    }
+
+    /**
+     * 파일 미발견 예외 처리
+     */
+    @ExceptionHandler(FileService.FileNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleFileNotFoundException(
+            FileService.FileNotFoundException e, HttpServletRequest request) {
+
+        log.error("File not found", e);
+
+        ErrorResponse errorResponse = ErrorResponse.of(
+                HttpStatus.NOT_FOUND.value(),
+                "FILE_NOT_FOUND",
+                e.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponse);
     }
 
     /**

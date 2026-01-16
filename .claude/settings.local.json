@@ -7,7 +7,19 @@
       "Bash(./mvnw compile:*)",
       "WebFetch(domain:minutaurus.notion.site)",
       "Bash(./mvnw test:*)",
-      "Bash(chmod:*)"
+      "Bash(chmod:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nchore: remove docker-compose files from repository\n\n- Remove docker-compose.yml and docker-compose.jenkins.yml from git tracking\n- Add docker-compose*.yml to .gitignore\n- Files are kept locally but not shared in repository\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)",
+      "Bash(ls:*)",
+      "Bash(git ls-files:*)",
+      "Bash(find:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker-compose build:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(docker volume rm:*)",
+      "Bash(curl:*)"
     ]
   }
 }

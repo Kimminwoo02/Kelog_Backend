@@ -11,11 +11,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
-        format_sql: true
     open-in-view: false
 
   servlet:
@@ -73,15 +72,23 @@ aws:
 # File upload local path (if not using S3)
 file:
   upload-dir: ${FILE_UPLOAD_DIR:./uploads}
+  base-url: ${FILE_BASE_URL:http://localhost:8080}
 
 server:
   port: 8080
 
 logging:
   level:
-    com.kelog: DEBUG
-    org.springframework.security: DEBUG
-    org.hibernate.SQL: DEBUG
+    root: WARN
+    com.kelog: INFO
+    org.springframework: WARN
+    org.springframework.web: WARN
+    org.hibernate: WARN
+    org.hibernate.SQL: OFF
+    org.hibernate.type.descriptor.sql: OFF
+    com.zaxxer.hikari: WARN
+    io.undertow: WARN
+    io.netty: WARN
 
 # Actuator & Metrics Configuration
 management:

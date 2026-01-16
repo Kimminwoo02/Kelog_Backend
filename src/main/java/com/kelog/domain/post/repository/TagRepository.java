@@ -13,6 +13,6 @@ public interface TagRepository extends JpaRepository<Tag, Long> {
 
     Optional<Tag> findByName(String name);
 
-    @Query("SELECT t FROM Tag t ORDER BY SIZE(t.posts) DESC")
+    @Query("SELECT t FROM Tag t ORDER BY SIZE(t.postTags) DESC")
     List<Tag> findPopularTags();
 }

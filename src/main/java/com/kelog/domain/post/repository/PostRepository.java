@@ -29,13 +29,13 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query("SELECT p FROM Post p WHERE p.isPublic = true AND LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     Page<Post> searchByTitle(@Param("keyword") String keyword, Pageable pageable);
 
-    @Query("SELECT p FROM Post p JOIN p.tags t WHERE t.name = :tagName AND p.isPublic = true")
+    @Query("SELECT DISTINCT p FROM Post p JOIN p.postTags pt JOIN pt.tag t WHERE t.name = :tagName AND p.isPublic = true")
     Page<Post> findByTagName(@Param("tagName") String tagName, Pageable pageable);
 
     @Query("SELECT p FROM Post p WHERE p.isPublic = true AND p.createdAt >= :startDate ORDER BY SIZE(p.likes) DESC")
     Page<Post> findTrendingPosts(@Param("startDate") LocalDateTime startDate, Pageable pageable);
 
-    @Query("SELECT p FROM Post p LEFT JOIN FETCH p.author LEFT JOIN FETCH p.tags WHERE p.id = :id")
+    @Query("SELECT DISTINCT p FROM Post p LEFT JOIN FETCH p.author LEFT JOIN FETCH p.postTags pt LEFT JOIN FETCH pt.tag WHERE p.id = :id")
     Optional<Post> findByIdWithAuthorAndTags(@Param("id") Long id);
 
     @Query("SELECT p FROM Post p WHERE p.series.id = :seriesId ORDER BY p.createdAt ASC")
